@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BurgerDash — Pedidos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+  rel="stylesheet"
+/>
+    <link rel="stylesheet" href="/index.css" />
+  </head>
+
+  <body>
+    <!-- Top bar -->
+    <header class="topbar" role="banner">
+      <div class="container topbar__inner">
+        <a class="brand" href="#inicio" aria-label="Ir al inicio">
+          <span class="brand__mark" aria-hidden="true">🍔</span>
+          <span class="brand__name">BurgerDash</span>
+          <span class="brand__tag">Pedidos</span>
+        </a>
+
+        <nav class="nav" aria-label="Navegación principal">
+          <a class="nav__link" href="#menu">Menú</a>
+          <a class="nav__link" href="#promos">Promos</a>
+          <a class="nav__link" href="#sucursales">Sucursales</a>
+          <a class="nav__link" href="#ayuda">Ayuda</a>
+        </nav>
+
+        <div class="topbar__actions">
+          <button class="chip" type="button" aria-label="Cambiar dirección (solo UI)">
+            <span class="chip__icon" aria-hidden="true">📍</span>
+            <span class="chip__text">Enviar a: Centro</span>
+          </button>
+
+          <button class="iconbtn" id="openCart" type="button" aria-label="Abrir carrito (solo UI)">
+            🧾
+            <span class="badge" aria-hidden="true">3</span>
+          </button>
+
+          <button class="iconbtn navtoggle" id="openNav" type="button" aria-label="Abrir menú">
+            ☰
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile nav drawer -->
+      <div class="drawer" id="navDrawer" aria-hidden="true">
+        <div class="drawer__backdrop" data-close="nav"></div>
+        <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Menú de navegación">
+          <div class="drawer__head">
+            <div class="drawer__title">Navegación</div>
+            <button class="iconbtn" type="button" data-close="nav" aria-label="Cerrar menú">✕</button>
+          </div>
+          <div class="drawer__content">
+            <a class="drawer__link" href="#menu" data-close="nav">Menú</a>
+            <a class="drawer__link" href="#promos" data-close="nav">Promos</a>
+            <a class="drawer__link" href="#sucursales" data-close="nav">Sucursales</a>
+            <a class="drawer__link" href="#ayuda" data-close="nav">Ayuda</a>
+
+            <div class="drawer__divider"></div>
+
+            <button class="drawer__btn" type="button" aria-label="Cambiar dirección (solo UI)">
+              📍 Enviar a: Centro
+            </button>
+            <button class="drawer__btn" type="button" data-open="cart" aria-label="Abrir carrito (solo UI)">
+              🧾 Ver carrito (3)
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <main id="inicio" class="main" role="main">
+      <section class="hero">
+        <div class="container hero__grid">
+          <div class="hero__copy">
+            <div class="hero__pill">
+              <span aria-hidden="true">⚡</span> Entrega estimada: 25–35 min
+            </div>
+
+            <h1 class="hero__title">
+              Hamburguesas artesanales
+              <span class="hero__titleAccent">rápidas</span> y
+              <span class="hero__titleAccent">sin drama</span>.
+            </h1>
+
+            <p class="hero__subtitle">
+              Diseño tipo app de delivery: categorías claras, tarjetas de producto y un carrito lateral (solo UI).
+            </p>
+
+            <div class="hero__cta">
+              <a class="btn btn--primary" href="#menu">Ver menú</a>
+              <a class="btn btn--ghost" href="#promos">Ver promos</a>
+            </div>
+
+            <div class="hero__meta">
+              <div class="metaCard">
+                <div class="metaCard__k">⭐ 4.8</div>
+                <div class="metaCard__v">+3,200 reseñas</div>
+              </div>
+              <div class="metaCard">
+                <div class="metaCard__k">🚚 $0</div>
+                <div class="metaCard__v">Envío en zona</div>
+              </div>
+              <div class="metaCard">
+                <div class="metaCard__k">🔥 Top</div>
+                <div class="metaCard__v">Más vendidos</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__visual" aria-label="Tarjetas destacadas (decorativo)">
+            <div class="featureCard">
+              <div class="featureCard__img" aria-hidden="true">🍔</div>
+              <div class="featureCard__body">
+                <div class="featureCard__title">Smash Clásica</div>
+                <div class="featureCard__desc">Doble carne · cheddar · pepinillos</div>
+                <div class="featureCard__row">
+                  <div class="price">$129</div>
+                  <button class="pillBtn" type="button" aria-label="Acción de ejemplo (sin funcionalidad)">
+                    + Agregar
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="featureCard featureCard--alt">
+              <div class="featureCard__img" aria-hidden="true">🍟</div>
+              <div class="featureCard__body">
+                <div class="featureCard__title">Papas Trufadas</div>
+                <div class="featureCard__desc">Parmesano · ajo · trufa</div>
+                <div class="featureCard__row">
+                  <div class="price">$79</div>
+                  <button class="pillBtn" type="button" aria-label="Acción de ejemplo (sin funcionalidad)">
+                    + Agregar
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="glassPanel" aria-hidden="true">
+              <div class="glassPanel__title">Tip de la casa</div>
+              <div class="glassPanel__text">Personaliza: extra queso, sin cebolla, término smash.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Content layout (menu + cart) -->
+      <section class="content">
+        <div class="container content__grid">
+          <!-- Left column -->
+          <div class="left">
+            <!-- Sticky search / filters -->
+            <div class="toolbar" aria-label="Búsqueda y categorías (solo UI)">
+              <div class="search">
+                <span class="search__icon" aria-hidden="true">🔎</span>
+                <input
+                  class="search__input"
+                  type="search"
+                  placeholder="Buscar en el menú… (solo UI)"
+                  aria-label="Buscar en el menú"
+                />
+              </div>
+
+              <div class="tabs" role="tablist" aria-label="Categorías">
+                <button class="tab is-active" role="tab" aria-selected="true" data-tab="burgers">🍔 Burgers</button>
+                <button class="tab" role="tab" aria-selected="false" data-tab="sides">🍟 Acompañamientos</button>
+                <button class="tab" role="tab" aria-selected="false" data-tab="drinks">🥤 Bebidas</button>
+                <button class="tab" role="tab" aria-selected="false" data-tab="desserts">🍦 Postres</button>
+              </div>
+            </div>
+
+            <!-- Menu section -->
+            <section id="menu" class="section">
+              <div class="section__head">
+                <h2 class="section__title">Menú</h2>
+                <p class="section__hint">Diseño tipo catálogo. Botones son solo visuales.</p>
+              </div>
+
+              <!-- Burgers -->
+              <div class="panel is-active" id="panel-burgers" role="tabpanel" aria-label="Burgers">
+                <div class="gridCards">
+                  <!-- Card -->
+                  <article class="foodCard">
+                    <div class="foodCard__media" aria-hidden="true">🍔</div>
+                    <div class="foodCard__body">
+                      <div class="foodCard__top">
+                        <h3 class="foodCard__title">Smash Clásica</h3>
+                        <div class="foodCard__rating">⭐ 4.9</div>
+                      </div>
+                      <p class="foodCard__desc">Doble carne · cheddar · pepinillos · salsa especial</p>
+                      <div class="foodCard__bottom">
+                        <div class="price">$129</div>
+                        <button class="btnSmall" type="button" aria-label="Acción de ejemplo (sin funcionalidad)">
+                          Agregar
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="foodCard">
+                    <div class="foodCard__media" aria-hidden="true">🧀</div>
+                    <div class="foodCard__body">
+                      <div class="foodCard__top">
+                        <h3 class="foodCard__title">Cheese Lovers</h3>
+                        <div class="foodCard__rating">⭐ 4.7</div>
+                      </div>
+                      <p class="foodCard__desc">Queso cheddar + suizo · tocino · cebolla caramelizada</p>
+                      <div class="foodCard__bottom">
+                        <div class="price">$149</div>
+                        <button class="btnSmall" type="button">Agregar</button>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="foodCard">
+                    <div class="foodCard__media" aria-hidden="true">🌶️</div>
+                    <div class="foodCard__body">
+                      <div class="foodCard__top">
+                        <h3 class="foodCard__title">Spicy Crispy</h3>
+                        <div class="foodCard__rating">⭐ 4.6</div>
+                      </div>
+                      <p class="foodCard__desc">Pollo crujiente · mayo chipotle · lechuga · pepinillos</p>
+                      <div class="foodCard__bottom">
+                        <div class="price">$139</div>
+                        <button class="btnSmall" type="button">Agregar</button>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="foodCard">
+                    <div class="foodCard__media" aria-hidden="true">🥑</div>
+                    <div class="foodCard__body">
+                      <div class="foodCard__top">
+                        <h3 class="foodCard__title">Avocado House</h3>
+                        <div class="foodCard__rating">⭐ 4.8</div>
+                      </div>
+                      <p class="foodCard__desc">Carne · guacamole · pico de gallo · queso oaxaca</p>
+                      <div class="foodCard__bottom">
+                        <div class="price">$159</div>
+                        <button class="btnSmall" type="button">Agregar</button>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+
+              <!-- Sides -->
+              <div class="panel" id="panel-sides" role="tabpanel" aria-label="Acompañamientos">
+                <div class="gridCards">
+                  <article class="foodCard">
+                    <div class="foodCard__media" aria-hidden="true">🍟</div>
+                    <div class="foodCard__body">
+                      <div class="foodCard__top">
+                        <h3 class="foodCard__title">Papas Clásicas</h3>
+                        <div class="foodCard__rating">⭐ 4.5</div>
+                      </div>
+                      <p class="foodCard__desc">Corte crujiente · sal de la casa</p>
+                      <div class="foodCard__bottom">
+                        <div class="price">$59</div>
+                        <button class="btnSmall" type="button">Agregar</button>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="foodCard">
+                    <div class="foodCard__media" aria-hidden="true">🧄</div>
+                    <div class="foodCard__body">
+                      <div class="foodCard__top">
+                        <h3 class="foodCard__title">Papas Trufadas</h3>
+                        <div class="foodCard__rating">⭐ 4.8</div>
+                      </div>
+                      <p class="foodCard__desc">Parmesano · ajo · toque de trufa</p>
+                      <div class="foodCard__bottom">
+                        <div class="price">$79</div>
+                        <button class="btnSmall" type="button">Agregar</button>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="foodCard">
+                    <div class="foodCard__media" aria-hidden="true">🥗</div>
+                    <div class="foodCard__body">
+                      <div class="foodCard__top">
+                        <h3 class="foodCard__title">Ensalada Fresca</h3>
+                        <div class="foodCard__rating">⭐ 4.2</div>
+                      </div>
+                      <p class="foodCard__desc">Lechugas · jitomate · aderezo ranch</p>
+                      <div class="foodCard__bottom">
+                        <div class="price">$69</div>
+                        <button class="btnSmall" type="button">Agregar</button>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+
+              <!-- Drinks -->
+              <div class="panel" id="panel-drinks" role="tabpanel" aria-label="Bebidas">
+                <div class="gridCards">
+                  <article class="foodCard">
+                    <div class="foodCard__media" aria-hidden="true">🥤</div>
+                    <div class="foodCard__body">
+                      <div class="foodCard__top">
+                        <h3 class="foodCard__title">Refresco</h3>
+                        <div class="foodCard__rating">⭐ 4.3</div>
+                      </div>
+                      <p class="foodCard__desc">355 ml · varias opciones</p>
+                      <div class="foodCard__bottom">
+                        <div class="price">$35</div>
+                        <button class="btnSmall" type="button">Agregar</button>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="foodCard">
+                    <div class="foodCard__media" aria-hidden="true">🧊</div>
+                    <div class="foodCard__body">
+                      <div class="foodCard__top">
+                        <h3 class="foodCard__title">Limonada</h3>
+                        <div class="foodCard__rating">⭐ 4.6</div>
+                      </div>
+                      <p class="foodCard__desc">Natural · hielo · hierbabuena</p>
+                      <div class="foodCard__bottom">
+                        <div class="price">$49</div>
+                        <button class="btnSmall" type="button">Agregar</button>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+
+              <!-- Desserts -->
+              <div class="panel" id="panel-desserts" role="tabpanel" aria-label="Postres">
+                <div class="gridCards">
+                  <article class="foodCard">
+                    <div class="foodCard__media" aria-hidden="true">🍦</div>
+                    <div class="foodCard__body">
+                      <div class="foodCard__top">
+                        <h3 class="foodCard__title">Malteada</h3>
+                        <div class="foodCard__rating">⭐ 4.8</div>
+                      </div>
+                      <p class="foodCard__desc">Vainilla o chocolate · cremosa</p>
+                      <div class="foodCard__bottom">
+                        <div class="price">$79</div>
+                        <button class="btnSmall" type="button">Agregar</button>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="foodCard">
+                    <div class="foodCard__media" aria-hidden="true">🍪</div>
+                    <div class="foodCard__body">
+                      <div class="foodCard__top">
+                        <h3 class="foodCard__title">Cookie</h3>
+                        <div class="foodCard__rating">⭐ 4.4</div>
+                      </div>
+                      <p class="foodCard__desc">Chispas de chocolate · recién horneada</p>
+                      <div class="foodCard__bottom">
+                        <div class="price">$39</div>
+                        <button class="btnSmall" type="button">Agregar</button>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </section>
+
+            <!-- Promos -->
+            <section id="promos" class="section">
+              <div class="section__head">
+                <h2 class="section__title">Promos</h2>
+                <p class="section__hint">Tarjetas promocionales (solo diseño).</p>
+              </div>
+
+              <div class="promoGrid">
+                <article class="promoCard">
+                  <div class="promoCard__badge">-20%</div>
+                  <h3 class="promoCard__title">Combo Smash</h3>
+                  <p class="promoCard__desc">Burger + papas + refresco. Lunes a jueves.</p>
+                  <a class="promoCard__link" href="#menu">Ver en menú →</a>
+                </article>
+
+                <article class="promoCard promoCard--dark">
+                  <div class="promoCard__badge">2x1</div>
+                  <h3 class="promoCard__title">Malteadas</h3>
+                  <p class="promoCard__desc">De 5pm a 7pm. Aplica en sabores clásicos.</p>
+                  <a class="promoCard__link" href="#menu">Elegir postre →</a>
+                </article>
+
+                <article class="promoCard">
+                  <div class="promoCard__badge">ENVÍO</div>
+                  <h3 class="promoCard__title">$0 en zona</h3>
+                  <p class="promoCard__desc">Válido en Centro y colonias cercanas.</p>
+                  <a class="promoCard__link" href="#sucursales">Ver cobertura →</a>
+                </article>
+              </div>
+            </section>
+
+            <!-- Sucursales -->
+            <section id="sucursales" class="section">
+              <div class="section__head">
+                <h2 class="section__title">Sucursales</h2>
+                <p class="section__hint">Bloques informativos (sin mapa real).</p>
+              </div>
+
+              <div class="storeGrid">
+                <article class="storeCard">
+                  <div class="storeCard__title">Centro</div>
+                  <div class="storeCard__meta">⏱ 25–35 min · 📍 Zona Centro</div>
+                  <div class="storeCard__line">Horario: 12:00–23:00</div>
+                  <div class="storeCard__line">Pickup disponible</div>
+                </article>
+
+                <article class="storeCard">
+                  <div class="storeCard__title">Norte</div>
+                  <div class="storeCard__meta">⏱ 30–45 min · 📍 Zona Norte</div>
+                  <div class="storeCard__line">Horario: 13:00–22:00</div>
+                  <div class="storeCard__line">Drive-thru</div>
+                </article>
+
+                <article class="storeCard">
+                  <div class="storeCard__title">Sur</div>
+                  <div class="storeCard__meta">⏱ 35–55 min · 📍 Zona Sur</div>
+                  <div class="storeCard__line">Horario: 12:00–22:30</div>
+                  <div class="storeCard__line">Promos locales</div>
+                </article>
+              </div>
+            </section>
+
+            <!-- Help -->
+            <section id="ayuda" class="section">
+              <div class="section__head">
+                <h2 class="section__title">Ayuda</h2>
+                <p class="section__hint">Acordeón visual (navegación/UX, sin backend).</p>
+              </div>
+
+              <div class="faq">
+                <details class="faq__item">
+                  <summary class="faq__q">¿Cómo agrego productos?</summary>
+                  <div class="faq__a">
+                    Por ahora no hay lógica de pedidos. Los botones son solo para mostrar el estilo UI.
+                  </div>
+                </details>
+
+                <details class="faq__item">
+                  <summary class="faq__q">¿Puedo personalizar ingredientes?</summary>
+                  <div class="faq__a">
+                    Este diseño contempla un “tip” y descripciones. La personalización puede añadirse luego con modales.
+                  </div>
+                </details>
+
+                <details class="faq__item">
+                  <summary class="faq__q">¿Qué sigue para hacerlo funcional?</summary>
+                  <div class="faq__a">
+                    Conectar catálogo (JSON/API), estado de carrito, checkout, pago y tracking. Este entregable es solo UI + navegación.
+                  </div>
+                </details>
+              </div>
+            </section>
+
+            <footer class="footer">
+              <div class="container footer__inner">
+                <div class="footer__left">© <span id="year"></span> BurgerDash</div>
+                <div class="footer__right">
+                  <a href="#inicio">Inicio</a>
+                  <a href="#menu">Menú</a>
+                  <a href="#promos">Promos</a>
+                </div>
+              </div>
+            </footer>
+          </div>
+
+          <!-- Right column: Cart (UI only) -->
+          <aside class="cart" aria-label="Carrito (solo UI)">
+            <div class="cart__card">
+              <div class="cart__head">
+                <div>
+                  <div class="cart__title">Tu carrito</div>
+                  <div class="cart__sub">3 artículos · Solo UI</div>
+                </div>
+                <button class="iconbtn cart__close" id="closeCart" type="button" aria-label="Cerrar carrito">✕</button>
+              </div>
+
+              <div class="cart__items">
+                <div class="cartItem">
+                  <div class="cartItem__thumb" aria-hidden="true">🍔</div>
+                  <div class="cartItem__info">
+                    <div class="cartItem__name">Smash Clásica</div>
+                    <div class="cartItem__meta">1 × $129</div>
+                  </div>
+                  <button class="iconbtn" type="button" aria-label="Acción de ejemplo (sin funcionalidad)">⋯</button>
+                </div>
+
+                <div class="cartItem">
+                  <div class="cartItem__thumb" aria-hidden="true">🍟</div>
+                  <div class="cartItem__info">
+                    <div class="cartItem__name">Papas Trufadas</div>
+                    <div class="cartItem__meta">1 × $79</div>
+                  </div>
+                  <button class="iconbtn" type="button" aria-label="Acción de ejemplo (sin funcionalidad)">⋯</button>
+                </div>
+
+                <div class="cartItem">
+                  <div class="cartItem__thumb" aria-hidden="true">🥤</div>
+                  <div class="cartItem__info">
+                    <div class="cartItem__name">Limonada</div>
+                    <div class="cartItem__meta">1 × $49</div>
+                  </div>
+                  <button class="iconbtn" type="button" aria-label="Acción de ejemplo (sin funcionalidad)">⋯</button>
+                </div>
+              </div>
+
+              <div class="cart__summary">
+                <div class="row">
+                  <span>Subtotal</span><span>$257</span>
+                </div>
+                <div class="row">
+                  <span>Envío</span><span>$0</span>
+                </div>
+                <div class="row row--total">
+                  <span>Total</span><span>$257</span>
+                </div>
+
+                <button class="btn btn--primary btn--full" type="button" aria-label="Continuar (solo UI)">
+                  Continuar
+                </button>
+                <button class="btn btn--ghost btn--full" type="button" aria-label="Ver más (solo UI)">
+                  Agregar más items
+                </button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile cart drawer -->
+    <div class="drawer" id="cartDrawer" aria-hidden="true">
+      <div class="drawer__backdrop" data-close="cart"></div>
+      <div class="drawer__panel drawer__panel--wide" role="dialog" aria-modal="true" aria-label="Carrito">
+        <div class="drawer__head">
+          <div class="drawer__title">Tu carrito (solo UI)</div>
+          <button class="iconbtn" type="button" data-close="cart" aria-label="Cerrar carrito">✕</button>
+        </div>
+        <div class="drawer__content">
+          <div class="cart__items">
+            <div class="cartItem">
+              <div class="cartItem__thumb" aria-hidden="true">🍔</div>
+              <div class="cartItem__info">
+                <div class="cartItem__name">Smash Clásica</div>
+                <div class="cartItem__meta">1 × $129</div>
+              </div>
+              <button class="iconbtn" type="button" aria-label="Acción de ejemplo (sin funcionalidad)">⋯</button>
+            </div>
+
+            <div class="cartItem">
+              <div class="cartItem__thumb" aria-hidden="true">🍟</div>
+              <div class="cartItem__info">
+                <div class="cartItem__name">Papas Trufadas</div>
+                <div class="cartItem__meta">1 × $79</div>
+              </div>
+              <button class="iconbtn" type="button" aria-label="Acción de ejemplo (sin funcionalidad)">⋯</button>
+            </div>
+
+            <div class="cartItem">
+              <div class="cartItem__thumb" aria-hidden="true">🥤</div>
+              <div class="cartItem__info">
+                <div class="cartItem__name">Limonada</div>
+                <div class="cartItem__meta">1 × $49</div>
+              </div>
+              <button class="iconbtn" type="button" aria-label="Acción de ejemplo (sin funcionalidad)">⋯</button>
+            </div>
+          </div>
+
+          <div class="cart__summary">
+            <div class="row">
+              <span>Subtotal</span><span>$257</span>
+            </div>
+            <div class="row">
+              <span>Envío</span><span>$0</span>
+            </div>
+            <div class="row row--total">
+              <span>Total</span><span>$257</span>
+            </div>
+
+            <button class="btn btn--primary btn--full" type="button">Continuar</button>
+            <button class="btn btn--ghost btn--full" type="button">Agregar más items</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
